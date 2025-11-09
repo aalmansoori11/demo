@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تسجيل</title>
+  <style>
+    html,body{height:100%;margin:0}
+    body{display:flex;align-items:center;justify-content:center;background:#f3f7fb;font-family:Tahoma,Arial,Helvetica,sans-serif;direction:rtl}
+    .box{background:#fff;padding:30px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.08);width:360px;text-align:center}
+    input{width:100%;padding:12px;margin:10px 0;border-radius:6px;border:1px solid #e6eef5;font-size:15px;box-sizing:border-box}
+    button{width:100%;padding:12px;margin-top:6px;border-radius:6px;border:none;background:#0ea5a4;color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);z-index:1000}
+    .panel{background:#fff;padding:22px;border-radius:12px;max-width:720px;width:92%;text-align:right;box-shadow:0 12px 40px rgba(2,6,23,0.18)}
+    .panel h2{margin:0 0 8px;font-size:20px}
+    .panel p{margin:8px 0;color:#0f172a;line-height:1.5}
+    .steps{margin-top:10px}
+    .steps li{margin:8px 0}
+    .close-btn{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:8px;background:#0ea5a4;color:#fff;border:none;font-weight:700;cursor:pointer}
+    .small{font-size:13px;color:#64748b;margin-top:12px}
+  </style>
+</head>
+<body>
+  <main class="box" role="main" aria-label="login box">
+    <form id="loginForm" autocomplete="off">
+      <input id="email" name="email" type="email" placeholder="البريد الإلكتروني" required />
+      <input id="password" name="password" type="password" placeholder="كلمة المرور" required />
+      <button id="submitBtn" type="submit">تسجيل دخول</button>
+    </form>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="panel" role="document">
+      <h2>تنبيه أمني — تجربة توعوية</h2>
+      <p>شكراً لاختبارك هذه الصفحة. يُرجى ملاحظة أن هذه الصفحة **تُستخدم لأغراض توعوية فقط**، ولا تقوم بحفظ أو إرسال أي بيانات إلى خوادم خارجية. تم مسح أي معلومات أدخلتها فور ضغطك على زر "تسجيل دخول".</p>
+
+      <p>نصائح هامة للتعامل مع الروابط وصفحات تسجيل الدخول:</p>
+      <ul class="steps">
+        <li><strong>تحقق من عنوان الموقع:</strong> قبل إدخال بياناتك، تأكد من عنوان الموقع (URL) وأنه يتطابق مع المؤسسة أو الخدمة الحقيقية. راجع وجود بروتوكول HTTPS والشهادة عندما يكون ذلك ممكنًا.</li>
+        <li><strong>لا تثق بالرسائل العاجلة:</strong> إذا طُلِبَ منك تسجيل الدخول عبر رسالة تفيد بضرورة فورية، تحقّق من المصدر مباشرةً عبر القنوات الرسمية بدلاً من الضغط على الرابط الوارد في الرسالة.</li>
+        <li><strong>تجنّب إدخال كلمات المرور على صفحات غير موثوقة:</strong> لا تدخل كلمة المرور أو معلومات حساسة عبر روابط لم تتأكد منها، خاصة إذا كانت مختصرة أو تبدو غريبة.</li>
+        <li><strong>استخدم مدير كلمات مرور وأدوات الحماية:</strong> استخدم برامج إدارة كلمات المرور وفحص الروابط (مثل خدمات فحص الروابط) للمساعدة في التحقق من أمان الصفحات.</li>
+      </ul>
+
+      <p class="small">هذه الصفحة جزء من تمرين توعوي — شاركها مع الآخرين مع توضيح أنها تجربة، واحرص على عدم إدخال بياناتك الحقيقية في مواقع غير موثوقة.</p>
+
+      <div style="text-align:center">
+        <button id="closeModal" class="close-btn" type="button">حسناً، فهمت</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      // Clear inputs immediately for privacy
+      email.value = '';
+      password.value = '';
+      // Show the modal with the long message
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
+    });
+
+    closeModal.addEventListener('click', function(){
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    });
+
+    // Accessibility: close on Escape
+    window.addEventListener('keydown', function(ev){
+      if(ev.key === 'Escape' && modal.style.display === 'flex'){
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden','true');
+      }
+    });
+  </script>
+</body>
+</html>
